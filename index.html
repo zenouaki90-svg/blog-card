@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafeteria</title>
+</head>
+<style>
+  /* Réinitialisation et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+/* Couleurs principales */
+:root {
+    --primary-color: #6f4e37; /* Couleur café */
+    --secondary-color: #d2b48c; /* Beige chaud */
+    --dark-color: #333;
+    --light-color: #fff;
+    --accent-color: #c48b55;
+}
+
+/* En-tête */
+header {
+    background: linear-gradient(rgba(109, 103, 79, 0.5), rgba(191, 194, 188, 0.5)), url('https://unsplash.com') center/cover no-repeat;
+    color: var(--light-color);
+    min-height: 400px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+}
+nav .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: var(--light-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+nav ul li a:hover {
+    color: var(--secondary-color);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 1;/* Place le texte au-dessus du filtre sombre */
+}
+
+.hero-text h1 {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Section avec l'image de fond */
+.hero {
+    /* Remplacez l'URL ci-dessous par le lien de votre image */
+    background: url('/img/7-cool-coffee-places-in-Barcelona-Spain-3.jpg')   no-repeat center center/cover;
+    height: 100vh; /* Prend toute la hauteur de l'écran */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #080606;
+}
+
+/* Effet d'assombrissement pour rendre le texte plus lisible */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(7, 6, 6, 0.555); /* 50% de noir */
+    z-index: 1;
+}
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #d4a373;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #09040a;
+}
+
+
+/* Section Menu */
+.menu-section {
+    padding: 60px 5%;
+    background-color: #f9f6f0;
+}
+.menu-section h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    font-size: 36px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+.menu-item {
+    background: var(--light-color);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+}
+
+.menu-img {
+    width: 100%;
+    height: 150px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Images du menu (Unsplash) */
+.img-1 { background-image: url('/img/espresso.jpg');}
+.img-2 { background-image: url('/img/capuccino.jpeg');}
+.img-3 { background-image: url('/img/cafe\ con\ leche.jpeg');}
+.img-4 { background-image: url('/img/americano.jpeg');}
+.img-5 { background-image: url('/img/moka.jpeg');}
+.img-6 { background-image: url('/img/chocolat\ chaud.webp'); }
+.img-7 { background-image: url('/img/matcha.jpg'); }
+.img-8 { background-image: url('/img/croissant.jpeg'); }
+
+.menu-item h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+.menu-item p {
+    font-size: 14px;
+    color: var(--dark-color);
+    margin-bottom: 15px;
+}
+.prix {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+/* Section Avis */
+.reviews-section {
+    padding: 60px 5%;
+    background: var(--light-color);
+    text-align: center;
+}
+.reviews-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    font-size: 36px;
+}
+.testimonials-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+.testimonial-card {
+    background: #f9f6f0;
+    padding: 30px;
+    border-radius: 8px;
+    width: 300px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.testimonial-card h4 {
+    margin-top: 15px;
+    color: var(--accent-color);
+}
+/* Bouton et formulaire dynamique */
+.cta-btn {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.cta-btn:hover {
+    background-color: var(--accent-color);
+}
+#review-form {
+    max-width: 500px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 8px;
+}
+.hidden {
+    display: none !important;
+}
+#review-form input, #review-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+/* Pied de page */
+footer {
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 14px;
+}
+
+footer p {
+    margin-bottom: 5px;
+}
+@media(max-width: 768px) {
+    nav ul {
+        display: none; /* Simplifié pour l'exemple */
+    }
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+<body>
+     <!-- En-tête -->
+    <header>
+        <nav>
+            <div class="logo">☕ Café Élégance</div>
+            <ul>
+                <li><a href="#accueil"> Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#avis">Reseñas</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="hero">
+            <h1>Bienvenido a Café Élégance</h1>
+            <p>El Cafe perfecto para empezar bien el día.</p>
+        </div>
+        
+    </header>
+
+     <!-- Section Menu -->
+    <section id="menu" class="menu-section">
+        <h2>Nuestras especialidades</h2>
+        <div class="menu-grid">
+            <!-- Élément 1 -->
+            <div class="menu-item">
+                <div class="menu-img img-1"></div>
+                <h3>Cafe solo</h3>
+                <p>un café intenso y con cuerpo, extraído a la perfección.</p>
+                <span class="prix">2.50 €</span>
+            </div>
+            <!-- Élément 2 -->
+            <div class="menu-item">
+                <div class="menu-img img-2"></div>
+                <h3>Cappuccino</h3>
+                <p>Espresso cubierto con una cremosa espuma de leche </p>
+                <span class="prix">3.80 €</span>
+            </div>
+            <!-- Élément 3 -->
+            <div class="menu-item">
+                <div class="menu-img img-3"></div>
+                <h3>Cafe con leche</h3>
+                <p>Leche caliente cremosa manchada con un espresso</p>
+                <span class="prix">4.00 €</span>
+            </div>
+            <!-- Élément 4 -->
+            <div class="menu-item">
+                <div class="menu-img img-4"></div>
+                <h3>Américano</h3>
+                <p>Un espresso diluido con agua caliente</p>
+                <span class="prix">2.80 €</span>
+            </div>
+            <!-- Élément 5 -->
+            <div class="menu-item">
+                <div class="menu-img img-5"></div>
+                <h3>Moka</h3>
+                <p>Café de chocolate, cubierto con crema batida </p>
+                <span class="prix">4.50 €</span>
+            </div>
+            <!-- Élément 6 -->
+            <div class="menu-item">
+                <div class="menu-img img-6"></div>
+                <h3>Chocolat Chaud</h3>
+                <p>Chocolate suave y reconfortante</p>
+                <span class="prix">3.50 €</span>
+            </div>
+            <!-- Élément 7 -->
+            <div class="menu-item">
+                <div class="menu-img img-7"></div>
+                <h3>Té Matcha</h3>
+                <p>té verde japonés finamente molido y espumoso</p>
+                <span class="prix">4.20 €</span>
+            </div>
+            <!-- Élément 8 -->
+            <div class="menu-item">
+                <div class="menu-img img-8"></div>
+                <h3>Croissant</h3>
+                <p>Puro de mantequilla, fresco y crujiente de la mañana.</p>
+                <span class="prix">1.80 €</span>
+            </div>
+        </div>
+    </section>
+    <!-- Section Avis Clients -->
+    <section id="avis" class="reviews-section">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <p>"El mejor capuchino de la ciudad! El ambiente es muy acogedor y el personal, amable"</p>
+                <h4>— Sophie M.</h4>
+            </div>
+            <div class="testimonial-card">
+                <p>"Un lugar perfecto para trabajar con una conexión Wi-Fi rápida y excelentes espressos."</p>
+                <h4>— Thomas P.</h4>
+            </div>
+            <div class="testimonial-card">
+                <p>"LLos croissants siempre están frescos y el matcha latte es una verdadera delicia. ¡Lo recomiendo"</p>
+                <h4>— Sarah L.</h4>
+            </div>
+        </div>
+        
+        <!-- Formulaire d'avis (Interactivité JS) -->
+        <button id="add-review-btn" class="cta-btn">Añadir su opinión</button>
+        <form id="review-form" class="hidden">
+            <input type="text" id="client-name" placeholder="Tu Nombre" required>
+             <textarea id="client-comment" placeholder="Votre avis" rows="4" required></textarea>
+            <button type="submit" class="cta-btn">Publicar</button>
+        </form>
+    </section>
+
+      <!-- Pied de page -->
+    <footer id="contact">
+        <p>© 2026 Café Élégance. Todos los derechos reservados</p>
+        <p>📍 12 calle Judimendi, 01000 Vitoria </p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
